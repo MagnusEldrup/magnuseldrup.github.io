@@ -705,7 +705,7 @@
   buildLegend();
   if (toggle) {
     toggle.addEventListener('click', (e) => {
-      // The toggle sits inside the abstract's <summary>: don't open the abstract too.
+      // Keep the click to the button, e.g. if it is ever placed inside a <summary>.
       e.preventDefault();
       e.stopPropagation();
       if (isOpen) close(); else open(0);
