@@ -51,6 +51,11 @@ _with Claus Thustrup Kreiner_
 <div class="entry-meta">
   <p><strong>Presented at</strong> CEPR Public Economics 2026, CESifo Public Economics Conference 2025 and IIPF 2025</p>
 </div>
+
+<details>
+<summary><strong>Abstract (click to expand)</strong></summary>
+We incorporate noncompliance and enforcement into optimal nonlinear income taxation. Our sufficient-statistics formulas characterize jointly optimal tax and enforcement schedules and identify Pareto-improving reforms. The optimal tax formula retains its standard form, but enforcement shapes the elasticity of taxable income. At each income level, optimal enforcement balances revenue from additional reporting at the marginal tax rate against public enforcement costs and welfare-weighted private compliance costs. Declining welfare weights give compliance costs less weight at higher incomes. If evaders' marginal consumption receives zero welfare weight and enforcement imposes no costs on compliers, optimal enforcement simply equates marginal revenue with marginal public cost. In our U.S. calibration, targeting in-person audits at high incomes and lowering top statutory marginal tax rates yields a Pareto improvement worth $184 per person. Applying Kenya's third-party reporting profile lowers the optimal average effective marginal tax rate from 29 to 15 percent despite nearly doubling audit spending.
+</details>
 </div>
 
 <div class="entry" markdown="1">
