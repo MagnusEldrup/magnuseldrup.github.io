@@ -9,32 +9,19 @@ $accent: #99504a;               // faded reddish primary
 $accent-hover: #b06860;         // lighter on hover
 $accent-border: rgba(153, 80, 74, 0.30);
 $tint-strong: #f6ecea;          // expanded-abstract background
-$tint-soft: #faf4f3;            // entry hover background
-$separator: #99504a;            // faded-red side gutters
-$sheet: #fffdfb;                // warm near-white for the reading surface
+$ink: #2b2b2b;                  // body text and paper titles
+$sheet: #fffdfb;                // warm near-white page
 
-/* ---- Page frame ---- */
-html {
-  /* Paint one continuous backdrop, including the space above the sheet. */
-  background: #efe1e0 radial-gradient(ellipse at 50% 42%, #f4f5f6 0%, #f4f5f6 30%, #efe1e0 100%) fixed;
-}
+/* ---- Page: one warm near-white surface, no frame ---- */
+html,
 body {
-  display: flow-root;          // keep the sheet's margin inside the body
-  margin: 0;
-  min-height: 100vh;
-  background: transparent;
+  background: $sheet;
 }
-
-/* Inset reading sheet: the opaque surface keeps text legible while the
-   page gradient remains visible as a frame on every viewport width. */
+body { margin: 0; }
 .container-lg {
-  width: calc(100% - 32px);
   max-width: 820px;
-  min-height: calc(100vh - 64px);
-  margin: 32px auto !important;
-  padding: clamp(24px, 5vw, 48px) !important;
-  background-color: $sheet;
-  border: 2px solid $separator;
+  margin: 0 auto !important;
+  padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 48px) !important;
 }
 
 /* ---- Typography: serif body, sans headings ---- */
@@ -42,24 +29,13 @@ body {
   font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   font-size: 17px;
   line-height: 1.65;
-  color: #2b2b2b;
-  /* This class shares the sheet element with .container-lg; keep the
-     reading surface opaque so the page gradient cannot show through. */
-  background-color: $sheet;
+  color: $ink;
 }
 .markdown-body h1,
 .markdown-body h2,
 .site-header h1,
 .entry strong {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-/* Justify prose + abstracts so the right edge is flush too.
-   (Contact block and entry lines are excluded — they use <br> breaks.) */
-.markdown-body > p,
-.markdown-body details[open] {
-  text-align: justify;
-  hyphens: auto;
 }
 
 /* Section headings in the accent hue */
@@ -114,26 +90,22 @@ body {
   }
 }
 
-/* ---- Research / publication entries as subtle cards ---- */
+/* ---- Research / publication entries: flush with the section headings,
+   evenly spaced. Titles are dark; a title that is a link stays red. ---- */
 .entry {
   color: #6b6b6b;
-  padding: 12px 16px;
-  margin: 12px 0;
-  border-left: 3px solid transparent;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  margin: 0 0 1.6em;
 }
-.entry:hover {
-  background-color: $tint-soft;
-  border-left-color: $accent;
+.entry > p {
+  margin: 0;
 }
 .entry strong {
-  color: $accent;
+  color: $ink;
   font-weight: 600;
 }
 
 .entry-meta {
-  margin: 12px 0 16px;
+  margin: 0.5em 0 0;
   font-size: 0.9em;
   line-height: 1.55;
 }
@@ -141,7 +113,7 @@ body {
   margin: 0;
 }
 .entry-meta p + p {
-  margin-top: 10px;
+  margin-top: 0.3em;
 }
 .entry-meta strong {
   font-family: inherit;
@@ -149,17 +121,23 @@ body {
 }
 
 /* ---- Abstract toggle + expanded highlight ---- */
+.markdown-body details {
+  margin-top: 0.6em;
+}
 .markdown-body details summary {
   font-size: 0.85rem;
   cursor: pointer;
   color: $accent;
+}
+.markdown-body details summary strong {
+  color: inherit;
 }
 .markdown-body details[open] {
   background-color: $tint-strong;
   border-radius: 6px;
   padding: 12px 16px;
   margin: 10px 0 4px;
-  color: #2b2b2b;
+  color: $ink;
 }
 .markdown-body details[open] summary {
   margin-bottom: 8px;
@@ -203,8 +181,9 @@ body {
 }
 .jv { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 
-/* Toggle: a filled pill, first on the JMP card's link line (inside the
-   abstract's <summary>). Its wrapper stays hidden until the script has loaded. */
+/* Toggle: a filled pill inside the abstract's <summary>, on its own line
+   above "Abstract · Working Paper · Newest Version". Its wrapper stays hidden
+   until the script has loaded. */
 .jv-toggle-wrap[hidden] { display: none; }
 .jv-toggle-wrap { margin-right: 0.75em; }
 .jv-toggle {
@@ -250,6 +229,11 @@ body {
   transition: transform 0.2s ease;
 }
 .markdown-body details.jv-has-toggle[open] > summary > strong::before { transform: rotate(90deg); }
+.markdown-body details.jv-has-toggle > summary > .jv-toggle-wrap:not([hidden]) {
+  display: block;
+  width: fit-content;
+  margin: 0 0 10px;
+}
 .jv-toggle-icon, .jv-chevron { flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
 .jv-toggle-icon { width: 1.05em; height: 1.05em; stroke-width: 1.9; }
 .jv-toggle-line { stroke-dasharray: 22; stroke-dashoffset: 0; }
